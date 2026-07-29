@@ -1,4 +1,4 @@
-# GnaanaEdTech
+# GnaanaEdtech
 
 
-# GnaanaEdTech
+# GnaanaEdtech
