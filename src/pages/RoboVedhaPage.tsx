@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { User, School, CheckCircle, Clock } from 'lucide-react';
-import { individualCourses, schoolCurriculum } from '../data/roboVedhaCourses';
+import { individualCourses, programHighlights, schoolBenefits, schoolCurriculum } from '../data/roboVedhaCourses';
 import LocationSelector from '../components/common/LocationSelector';
 import InProgressModal from '../components/modals/InProgressModal';
 import SchoolInquiryModal from '../components/modals/SchoolInquiryModal';
@@ -50,32 +50,52 @@ const RoboVedhaPage = () => {
       {activeTab === 'individual' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
           <div className="flex justify-between items-center border-b border-white/10 pb-4">
-            <h2 className="text-2xl font-bold">Available Courses</h2>
+            <div>
+              <h2 className="text-2xl font-bold">Available Courses</h2>
+              <p className="text-sm text-gray-400 mt-1">Presentation-ready robotics and AI pathways designed for students and school showcases.</p>
+            </div>
             <LocationSelector />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid lg:grid-cols-3 gap-6">
             {individualCourses.map((course) => (
-              <div key={course.id} className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors group">
-                <div className="flex gap-2 mb-4">
+              <div key={course.id} className="bg-white/5 border border-white/10 rounded-3xl p-6 hover:bg-white/10 transition-colors group shadow-xl shadow-black/10">
+                <div className="flex gap-2 mb-4 flex-wrap">
                   {course.tags.map(tag => (
-                    <span key={tag} className="text-xs font-semibold px-2 py-1 bg-brand-primary/20 text-brand-primary rounded-md">
+                    <span key={tag} className="text-xs font-semibold px-3 py-1 bg-brand-primary/20 text-brand-primary rounded-full">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-brand-primary transition-colors">{course.title}</h3>
-                <p className="text-gray-400 text-sm mb-6">{course.description}</p>
+                <h3 className="text-2xl font-bold mb-3 group-hover:text-brand-primary transition-colors">{course.title}</h3>
+                <p className="text-gray-300 text-sm mb-5">{course.description}</p>
+                <ul className="space-y-2 mb-5 text-sm text-gray-300">
+                  {course.outcomes?.map((outcome) => (
+                    <li key={outcome} className="flex items-start gap-2">
+                      <span className="mt-1 text-brand-accent">•</span>
+                      <span>{outcome}</span>
+                    </li>
+                  ))}
+                </ul>
                 <div className="flex items-center gap-4 text-sm text-gray-300 mb-6">
                   <span className="flex items-center gap-1"><User size={14} className="text-brand-accent"/> {course.level}</span>
                   <span className="flex items-center gap-1"><Clock size={14} className="text-brand-accent"/> {course.duration}</span>
                 </div>
                 <button 
                   onClick={() => setIsRegisterOpen(true)}
-                  className="w-full py-2 bg-white/10 hover:bg-brand-primary text-white rounded-lg font-medium transition-colors border border-white/10 hover:border-transparent"
+                  className="w-full py-3 bg-brand-primary hover:bg-blue-600 text-white rounded-2xl font-semibold transition-colors"
                 >
                   Register Here
                 </button>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4 mt-10">
+            {programHighlights.map((item) => (
+              <div key={item.title} className="bg-white/5 border border-white/10 rounded-3xl p-6">
+                <h4 className="text-lg font-bold mb-2 text-white">{item.title}</h4>
+                <p className="text-gray-300 text-sm">{item.description}</p>
               </div>
             ))}
           </div>
@@ -102,13 +122,21 @@ const RoboVedhaPage = () => {
             <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
               <CheckCircle className="text-brand-accent" /> Curriculum Integration Plan
             </h3>
-            <div className="overflow-x-auto">
+            <div className="grid gap-5 mb-10 md:grid-cols-3">
+              {schoolBenefits.map((item) => (
+                <div key={item.title} className="bg-white/5 border border-white/10 rounded-3xl p-6">
+                  <h4 className="text-lg font-bold text-white mb-3">{item.title}</h4>
+                  <p className="text-gray-300 text-sm">{item.description}</p>
+                </div>
+              ))}
+            </div>
+            <div className="overflow-x-auto rounded-3xl border border-white/10 bg-white/5">
               <table className="w-full text-left text-sm text-gray-300">
-                <thead className="bg-white/5 border-b border-white/10 text-gray-100 uppercase">
+                <thead className="bg-white/10 text-gray-100 uppercase">
                   <tr>
-                    <th className="px-6 py-4 rounded-tl-lg">Class Level</th>
+                    <th className="px-6 py-4 rounded-tl-3xl">Class Level</th>
                     <th className="px-6 py-4">Structure</th>
-                    <th className="px-6 py-4 rounded-tr-lg">Key Topics Taught</th>
+                    <th className="px-6 py-4 rounded-tr-3xl">Key Topics Taught</th>
                   </tr>
                 </thead>
                 <tbody>
